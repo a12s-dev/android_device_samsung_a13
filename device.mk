@@ -8,6 +8,10 @@ LOCAL_PATH := device/samsung/a13
 # Inherit from the common tree
 $(call inherit-product, device/samsung/s5e3830-common/common.mk)
 
+# Prebuilt kernel
+PRODUCT_COPY_FILES += \
+    kernel/samsung/a13/kernel:kernel
+
 # Audio - Effects - SoundBooster
 $(call soong_config_set,samsungAudioVars,soundbooster_dsp_library,//vendor/samsung/a13:lib_SoundBooster_ver1100)
 

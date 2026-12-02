@@ -29,19 +29,19 @@ BOARD_RECOVERY_RAMDISK_USE_ZSTD := true
 BOARD_AVB_RECOVERY_ALGORITHM := SHA256_RSA4096
 BOARD_AVB_RECOVERY_ROLLBACK_INDEX := 1
 
-BOARD_DTB_CFG := $(DEVICE_PATH)/dts/s5e3830.cfg
-BOARD_DTBO_CFG := $(DEVICE_PATH)/dts/a13.cfg
-
-# Kernel
-TARGET_KERNEL_CONFIG := a13noavb_defconfig
-TARGET_KERNEL_SOURCE := kernel/samsung/a13
+# Prebuilt kernel, DTB, and DTBO
+TARGET_PREBUILT_KERNEL := kernel/samsung/a13/kernel
+TARGET_FORCE_PREBUILT_KERNEL := true
+BOARD_INCLUDE_DTB_IN_BOOTIMG := true
+BOARD_PREBUILT_DTBIMAGE_DIR := kernel/samsung/a13/dtb
+BOARD_PREBUILT_DTBOIMAGE := kernel/samsung/a13/dtbo.img
 
 # No vendor_boot or vendor_dlkm, first stage init loads every module from the boot ramdisk
+BOARD_VENDOR_RAMDISK_KERNEL_MODULES := $(addprefix kernel/samsung/a13/modules/,$(strip $(shell cat $(DEVICE_PATH)/modules.load)))
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/modules.load))
-BOOT_KERNEL_MODULES := $(BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD)
 # boot list minus camera, codecs, wifi/bt, audio, modem, sensors and debug, plus their dependencies
-BOARD_RECOVERY_RAMDISK_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/modules.recovery.load))
-RECOVERY_KERNEL_MODULES := $(BOARD_RECOVERY_RAMDISK_KERNEL_MODULES_LOAD)
+BOARD_RECOVERY_KERNEL_MODULES := $(addprefix kernel/samsung/a13/modules/,$(strip $(shell cat $(DEVICE_PATH)/modules.recovery.load)))
+BOARD_RECOVERY_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/modules.recovery.load))
 
 BOARD_SUPER_PARTITION_SIZE := 6308233216
 BOARD_GROUP_BASIC_SIZE := 6304038912

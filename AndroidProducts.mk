@@ -4,4 +4,9 @@
 #
 
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/lineage_a13.mk
+    $(LOCAL_DIR)/aospa_a13.mk
+
+COMMON_LUNCH_CHOICES := \
+    aospa_a13-user \
+    aospa_a13-userdebug \
+    aospa_a13-eng

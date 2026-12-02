@@ -3,10 +3,15 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-$(call inherit-product, device/samsung/a13/device.mk)
-$(call inherit-product, device/samsung/s5e3830-common/lineage_common.mk)
+ifeq (aospa_a13,$(TARGET_PRODUCT))
 
-PRODUCT_NAME := lineage_a13
+$(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit.mk)
+$(call inherit-product, $(SRC_TARGET_DIR)/product/aosp_base_telephony.mk)
+
+$(call inherit-product, device/samsung/a13/device.mk)
+$(call inherit-product, device/samsung/s5e3830-common/aospa_common.mk)
+
+PRODUCT_NAME := aospa_a13
 PRODUCT_DEVICE := a13
 PRODUCT_SYSTEM_DEVICE := a13
 
@@ -27,3 +32,5 @@ PRODUCT_BUILD_PROP_OVERRIDES += \
     BuildFingerprint=samsung/a14nsxx/a14:15/AP3A.240905.015.A2/A145FXXSEDZF2:user/release-keys \
     DeviceProduct=a14nsxx \
     SystemName=a14nsxx
+
+endif
