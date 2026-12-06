@@ -56,4 +56,22 @@ PRODUCT_COPY_FILES += \
 PRODUCT_VENDOR_PROPERTIES += \
     vendor.disable.thermalhal.control=1
 
+# Prune embedded kernel build-tools/mkbootimg Android.bp files and sibling a12s trees from Soong/Kati
+PRODUCT_SOURCE_ROOT_DIRS += \
+    -kernel/samsung/a13 \
+    -device/samsung/a12s \
+    -device/samsung/a12s-common \
+    -vendor/samsung/a12s \
+    -vendor/samsung/a12s-common
+
+# Device overlays
+DEVICE_PACKAGE_OVERLAYS += $(LOCAL_PATH)/overlay
+
+# Consistent release signing keys (stored under vendor/lineage-priv/keys)
+PRODUCT_DEFAULT_DEV_CERTIFICATE := vendor/lineage-priv/keys/releasekey
+PRODUCT_EXTRA_RECOVERY_KEYS := vendor/lineage-priv/keys/releasekey
+PRODUCT_MAINLINE_SEPOLICY_DEV_CERTIFICATES := vendor/lineage-priv/keys
+PRODUCT_MAINLINE_BLUETOOTH_SEPOLICY_DEV_CERTIFICATES := vendor/lineage-priv/keys
+PRODUCT_OTACERT := vendor/lineage-priv/keys/releasekey.x509.pem
+
 $(call inherit-product, vendor/samsung/a13/a13-vendor.mk)

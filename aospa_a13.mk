@@ -9,6 +9,8 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/aosp_base_telephony.mk)
 
 $(call inherit-product, device/samsung/a13/device.mk)
+TARGET_BOARD_PLATFORM := exynos3830
+PRODUCT_SOONG_NAMESPACES += device/samsung/a13
 $(call inherit-product, device/samsung/s5e3830-common/aospa_common.mk)
 
 PRODUCT_NAME := aospa_a13
